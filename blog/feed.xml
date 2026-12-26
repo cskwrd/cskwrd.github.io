@@ -6,123 +6,510 @@
   <subtitle>Where curiosity crashes into technology, well, programming most of the time.</subtitle>
   <link href="https://on.a.crt.tv/blog/feed.xml" rel="self" />
   <link href="https://on.a.crt.tv/" />
-  <updated>2025-12-25T00:00:00Z</updated>
+  <updated>2026-12-25T00:00:00Z</updated>
   <id>https://on.a.crt.tv/</id>
   <author>
     <name>cskwrd</name>
   </author>
   <entry>
     <title>Merry Christmas</title>
+    <link href="https://on.a.crt.tv/blog/posts/2026-xmas-card/" />
+    <updated>2026-12-25T00:00:00Z</updated>
+    <id>https://on.a.crt.tv/blog/posts/2026-xmas-card/</id>
+    <content type="html">&lt;style&gt;
+    .modal{display:none;position:fixed;z-index:1;padding-top:100px;left:0;top:0;width:100%;height:100%;overflow:auto;background-color:#000;background-color:rgba(0,0,0,.4)}
+    .modal-content{color: #333c57;position:relative;background-color:#fefefe;margin:auto;padding:2px 16px;border:1px solid #888;width:500px;box-shadow:0 4px 8px 0 rgba(0,0,0,.2),0 6px 20px 0 rgba(0,0,0,.19);-webkit-animation-name:animatetop;-webkit-animation-duration:.4s;animation-name:animatetop;animation-duration:.4s}@keyframes animatetop{from{top:-300px;opacity:0}to{top:0;opacity:1}}
+    .close{color:#000;float:right;font-size:28px;font-weight:700}
+    .close:focus,
+    .close:hover{color:#000;text-decoration:none;cursor:pointer}
+
+    #game-frame &gt; div { font-size: 44px; font-family: monospace; font-weight: bold;}
+    #game-frame { inset: 0; }
+
+    /* You can set custom dimensions here */
+    .game { width: 100%; max-width: 640px; aspect-ratio: 2 / 1; margin: 0 auto; }
+
+    /* Touch controls: hidden until a game starts on a touch device, so
+       desktop rendering is untouched. Shared by the site&#39;s player and by
+       every exported game — one page, one copy. */
+    :root { --borderColor: #999; --activeColor: #777; }
+    div[hidden] { display: none; }
+    .touch-control { color: var(--borderColor); border: 1px solid var(--borderColor); display: flex; align-items: center; justify-content: center; font-family: sans-serif; font-weight: bold; pointer-events: auto; }
+    .touch-control.touch-button { border-radius: 50%; background: transparent; min-width: 60px; min-height: 60px;  }
+    .touch-control.active { background-color: var(--activeColor); }
+    .touch-control.active path { fill: var(--activeColor); }
+    .touch-button-grid {
+        position: absolute;
+        top: 50%;
+        right: 40px;
+        display: grid;
+        grid-template-areas:
+            &quot;. y .&quot;
+            &quot;x . b&quot;
+            &quot;. a .&quot;;
+        gap: 0;
+        width: 150px;
+        height: 150px;
+    }
+    .touch-button { font-size: 16pt; }
+    .touch-button[data-button=y] { grid-area: y; }
+    .touch-button[data-button=x] { grid-area: x; }
+    .touch-button[data-button=b] { grid-area: b; }
+    .touch-button[data-button=a] { grid-area: a; }
+    .dpad { position: absolute; width: 180px; height: 180px; top: 50%; left: 10px; }
+    .dpad-button { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+    .dpad-square { fill: transparent; cursor: pointer; }
+    .dpad-triangle { fill: none; stroke: var(--borderColor); stroke-width: 1; }
+    .dpad-arrow { fill: none; stroke: var(--borderColor); stroke-width: 1; stroke-linejoin: round; }
+    .menu-grid { position: absolute; top: 10px; left: 10px; display: flex; }
+    .menu-grid .menu-button { min-width: 32px; min-height: 32px; margin-right: 2px; }
+&lt;/style&gt;
+
+&lt;div class=&quot;game&quot; style=&quot;position: relative; background: #1a1c2c;&quot;&gt;
+
+    &lt;div id=&quot;game-frame&quot; style=&quot;cursor: pointer; position: absolute; margin: 0 auto; opacity: 1; background: #1a1c2c; width: 100%; height: 100%;&quot;&gt;
+        &lt;div style=&quot;text-align: center; color: white; display: flex; justify-content: center; align-items: center; width: 100%; height: 100%;&quot;&gt;
+            &lt;p style=&quot;margin: 0;&quot;&gt;- CLICK TO PLAY -&lt;/p&gt;
+        &lt;/div&gt;
+
+    &lt;/div&gt;
+
+    &lt;canvas style=&quot;width: 100%; height: 100%; margin: 0 auto; display: block; image-rendering: pixelated;&quot; id=&quot;canvas&quot; oncontextmenu=&quot;event.preventDefault()&quot; onmousedown=&quot;window.focus()&quot; tabindex=&quot;0&quot;&gt;&lt;/canvas&gt;
+
+    &lt;div class=&quot;menu-grid&quot; hidden=&quot;&quot;&gt;
+        &lt;div class=&quot;touch-control menu-button&quot; data-button=&quot;esc&quot;&gt;☰&lt;/div&gt;
+        &lt;div class=&quot;touch-control menu-button&quot; data-button=&quot;fullscreen&quot;&gt;
+            &lt;svg version=&quot;1.1&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;32px&quot; height=&quot;32px&quot; viewBox=&quot;0 0 100 100&quot;&gt;
+            &lt;path d=&quot;M20 20L80 80M80 20L20 80M20 30L20 20 30 20M80 30L80 20 70 20M20 70L20 80 30 80M70 80L80 80 80 70&quot; fill=&quot;none&quot; stroke=&quot;#fff&quot; stroke-width=&quot;2&quot;&gt;&lt;/path&gt;&lt;/svg&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;dpad&quot; hidden=&quot;&quot;&gt;
+        &lt;svg class=&quot;dpad-button&quot; viewBox=&quot;-2 -2 184 184&quot;&gt;
+            &lt;g class=&quot;touch-control&quot; data-button=&quot;up&quot;&gt;
+                &lt;path class=&quot;dpad-square&quot; d=&quot;M 60 0 H 120 V 60 L 90 90 L 60 60 Z&quot;&gt;&lt;/path&gt;
+                &lt;path class=&quot;dpad-triangle&quot; d=&quot;M 60 60 V 0 H 120 V 60&quot;&gt;&lt;/path&gt;
+                &lt;path class=&quot;dpad-arrow&quot; d=&quot;M 78 27 L 90 12 L 102 27 Z&quot;&gt;&lt;/path&gt;
+            &lt;/g&gt;
+        &lt;/svg&gt;
+        &lt;svg class=&quot;dpad-button&quot; viewBox=&quot;-2 -2 184 184&quot;&gt;
+            &lt;g class=&quot;touch-control&quot; data-button=&quot;right&quot;&gt;
+                &lt;path class=&quot;dpad-square&quot; d=&quot;M 180 60 V 120 H 120 L 90 90 L 120 60 Z&quot;&gt;&lt;/path&gt;
+                &lt;path class=&quot;dpad-triangle&quot; d=&quot;M 120 60 H 180 V 120 H 120&quot;&gt;&lt;/path&gt;
+                &lt;path class=&quot;dpad-arrow&quot; d=&quot;M 153 78 L 168 90 L 153 102 Z&quot;&gt;&lt;/path&gt;
+            &lt;/g&gt;
+        &lt;/svg&gt;
+        &lt;svg class=&quot;dpad-button&quot; viewBox=&quot;-2 -2 184 184&quot;&gt;
+            &lt;g class=&quot;touch-control&quot; data-button=&quot;down&quot;&gt;
+                &lt;path class=&quot;dpad-square&quot; d=&quot;M 60 180 H 120 V 120 L 90 90 L 60 120 Z&quot;&gt;&lt;/path&gt;
+                &lt;path class=&quot;dpad-triangle&quot; d=&quot;M 120 120 V 180 H 60 V 120&quot;&gt;&lt;/path&gt;
+                &lt;path class=&quot;dpad-arrow&quot; d=&quot;M 78 153 L 90 168 L 102 153 Z&quot;&gt;&lt;/path&gt;
+            &lt;/g&gt;
+        &lt;/svg&gt;
+        &lt;svg class=&quot;dpad-button&quot; viewBox=&quot;-2 -2 184 184&quot;&gt;
+            &lt;g class=&quot;touch-control&quot; data-button=&quot;left&quot;&gt;
+                &lt;path class=&quot;dpad-square&quot; d=&quot;M 0 60 V 120 H 60 L 90 90 L 60 60 Z&quot;&gt;&lt;/path&gt;
+                &lt;path class=&quot;dpad-triangle&quot; d=&quot;M 60 120 H 0 V 60 H 60&quot;&gt;&lt;/path&gt;
+                &lt;path class=&quot;dpad-arrow&quot; d=&quot;M 27 78 L 12 90 L 27 102 Z&quot;&gt;&lt;/path&gt;
+            &lt;/g&gt;
+        &lt;/svg&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;touch-button-grid&quot; hidden=&quot;&quot;&gt;
+        &lt;button class=&quot;touch-control touch-button&quot; data-button=&quot;y&quot;&gt;Y&lt;/button&gt;
+        &lt;button class=&quot;touch-control touch-button&quot; data-button=&quot;x&quot;&gt;X&lt;/button&gt;
+        &lt;button class=&quot;touch-control touch-button&quot; data-button=&quot;b&quot;&gt;B&lt;/button&gt;
+        &lt;button class=&quot;touch-control touch-button&quot; data-button=&quot;a&quot;&gt;A&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div id=&quot;add-modal&quot; class=&quot;modal&quot;&gt;
+    &lt;div class=&quot;modal-content&quot;&gt;
+        &lt;span class=&quot;close&quot;&gt;&amp;times&lt;/span&gt;
+        &lt;p&gt;Select a file to add to the computer&lt;/p&gt;
+        &lt;p&gt;&lt;input type=&quot;file&quot; id=&quot;upload-input&quot;&gt;&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script type=&quot;module&quot;&gt;
+    import startTic80 from &#39;/js/tic80.js&#39;
+
+    const canvasElement = document.getElementById(&#39;canvas&#39;)
+    const gameFrame = document.getElementById(&#39;game-frame&#39;)
+    const touchControlsEnabled = true;
+
+    // Safari/WebKit-only: remap Arrow keys with location 3 (numpad) to location 0.
+    (function(){
+        const ua = navigator.userAgent || &#39;&#39;;
+        const isWebKit = /AppleWebKit/i.test(ua);
+        if (!isWebKit) return;
+
+        const synthesizeArrowWithLocation0 = (orig) =&gt; {
+            try {
+                const ev = new KeyboardEvent(orig.type, {
+                    key: orig.key,
+                    code: orig.code,
+                    location: 0,
+                    repeat: orig.repeat,
+                    ctrlKey: orig.ctrlKey,
+                    shiftKey: orig.shiftKey,
+                    altKey: orig.altKey,
+                    metaKey: orig.metaKey,
+                    bubbles: true,
+                    cancelable: true,
+                });
+                Object.defineProperty(ev, &#39;which&#39;, { get: () =&gt; orig.which });
+                Object.defineProperty(ev, &#39;keyCode&#39;, { get: () =&gt; orig.keyCode });
+                return ev;
+            } catch { return null; }
+        };
+
+        const remapArrowLocationCapture = (e) =&gt; {
+            const isArrow = (e.key &amp;&amp; e.key.startsWith(&#39;Arrow&#39;)) || (e.code &amp;&amp; e.code.startsWith(&#39;Arrow&#39;));
+            if (!isArrow) return;
+            if (e.location === 3) {
+                const syn = synthesizeArrowWithLocation0(e);
+                if (syn) {
+                    e.stopImmediatePropagation();
+                    e.preventDefault();
+                    (e.target || document.getElementById(&#39;canvas&#39;)).dispatchEvent(syn);
+                }
+            }
+        };
+
+        [&#39;keydown&#39;,&#39;keyup&#39;].forEach(t =&gt; document.addEventListener(t, remapArrowLocationCapture, true));
+    })();
+
+    // Prevent page scrolling while the game canvas is focused
+    (function(){
+        const canvasEl = document.getElementById(&#39;canvas&#39;);
+        const preventArrowDefault = (e) =&gt; {
+            const key = e.key || e.code;
+            const kc = e.keyCode || e.which;
+            const isArrow = (key &amp;&amp; [&#39;ArrowUp&#39;,&#39;ArrowDown&#39;,&#39;ArrowLeft&#39;,&#39;ArrowRight&#39;].includes(key)) || (kc &gt;= 37 &amp;&amp; kc &lt;= 40);
+            if (isArrow &amp;&amp; document.activeElement === canvasEl) e.preventDefault();
+        };
+        document.addEventListener(&#39;keydown&#39;, preventArrowDefault, { passive: false });
+        canvasEl.addEventListener(&#39;keydown&#39;, preventArrowDefault, { passive: false });
+    })();
+
+    gameFrame.addEventListener(&#39;click&#39;, function() {
+        this.remove()
+        canvasElement.focus()
+
+        if (navigator.maxTouchPoints &gt; 0 &amp;&amp; touchControlsEnabled) {
+            try { document.body.requestFullscreen() } catch(e) {}
+            const elements = document.querySelectorAll(&#39;.dpad, .touch-button-grid, .menu-grid&#39;);
+            elements.forEach(element =&gt; element.removeAttribute(&quot;hidden&quot;));
+
+            const keyMap = {
+                up: { key: &#39;ArrowUp&#39;, code: &#39;ArrowUp&#39;, keyCode: 38 },
+                down: { key: &#39;ArrowDown&#39;, code: &#39;ArrowDown&#39;, keyCode: 40 },
+                left: { key: &#39;ArrowLeft&#39;, code: &#39;ArrowLeft&#39;, keyCode: 37 },
+                right: { key: &#39;ArrowRight&#39;, code: &#39;ArrowRight&#39;, keyCode: 39 },
+                a: { key: &#39;z&#39;, code: &#39;KeyZ&#39;, keyCode: 90 },
+                b: { key: &#39;x&#39;, code: &#39;KeyX&#39;, keyCode: 88 },
+                x: { key: &#39;a&#39;, code: &#39;KeyA&#39;, keyCode: 65 },
+                y: { key: &#39;s&#39;, code: &#39;KeyS&#39;, keyCode: 83 },
+                esc: { key: &#39;Escape&#39;, code: &#39;Escape&#39;, keyCode: 27 }
+            };
+
+            const sendInputToGame = (direction, isPressed) =&gt; {
+                if (isPressed &amp;&amp; direction == &quot;fullscreen&quot;) {
+                    if (!document.fullscreenElement) document.body.requestFullscreen();
+                    else if (document.exitFullscreen) document.exitFullscreen();
+                    return;
+                }
+                const config = keyMap[direction];
+                if (!config) return;
+                const event = new KeyboardEvent(isPressed ? &#39;keydown&#39; : &#39;keyup&#39;, { ...config, bubbles: true, cancelable: true });
+                document.getElementById(&#39;canvas&#39;).dispatchEvent(event);
+            };
+
+            let currentActiveButton = null;
+            const handleTouchMove = (e) =&gt; {
+                e.preventDefault();
+                const touch = e.touches[0];
+                const el = document.elementFromPoint(touch.clientX, touch.clientY);
+                const targetButton = el ? el.closest(&#39;.touch-control&#39;) : null;
+                if (targetButton !== currentActiveButton) {
+                    if (currentActiveButton) sendInputToGame(currentActiveButton.getAttribute(&#39;data-button&#39;), false);
+                    if (targetButton) {
+                        sendInputToGame(targetButton.getAttribute(&#39;data-button&#39;), true);
+                        if (navigator.vibrate) navigator.vibrate(20);
+                    }
+                    currentActiveButton = targetButton;
+                }
+            };
+            const handleTouchEnd = (e) =&gt; {
+                if (currentActiveButton) {
+                    sendInputToGame(currentActiveButton.getAttribute(&#39;data-button&#39;), false);
+                    currentActiveButton = null;
+                }
+            };
+            const gameContainer = document.querySelector(&#39;.game&#39;);
+            gameContainer.addEventListener(&#39;touchstart&#39;, handleTouchMove, { passive: false });
+            gameContainer.addEventListener(&#39;touchmove&#39;, handleTouchMove, { passive: false });
+            gameContainer.addEventListener(&#39;touchend&#39;, handleTouchEnd, { passive: false });
+        }
+
+        startTic80({
+            canvas: canvasElement,
+            arguments: [&#39;/blog/posts/2026-xmas-card/xmas2026.tic&#39;],
+            touchControlsEnabled,
+        })
+    });
+&lt;/script&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Merry Christmas</title>
     <link href="https://on.a.crt.tv/blog/posts/2025-xmas-card/" />
     <updated>2025-12-25T00:00:00Z</updated>
     <id>https://on.a.crt.tv/blog/posts/2025-xmas-card/</id>
     <content type="html">&lt;style&gt;
-  .tic80-wrapper {
-    background: #000;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
+    .modal{display:none;position:fixed;z-index:1;padding-top:100px;left:0;top:0;width:100%;height:100%;overflow:auto;background-color:#000;background-color:rgba(0,0,0,.4)}
+    .modal-content{color: #333c57;position:relative;background-color:#fefefe;margin:auto;padding:2px 16px;border:1px solid #888;width:500px;box-shadow:0 4px 8px 0 rgba(0,0,0,.2),0 6px 20px 0 rgba(0,0,0,.19);-webkit-animation-name:animatetop;-webkit-animation-duration:.4s;animation-name:animatetop;animation-duration:.4s}@keyframes animatetop{from{top:-300px;opacity:0}to{top:0;opacity:1}}
+    .close{color:#000;float:right;font-size:28px;font-weight:700}
+    .close:focus,
+    .close:hover{color:#000;text-decoration:none;cursor:pointer}
 
-  .tic80-container {
-    width: 100%;
-    max-width: 640px;
-    padding-top: 50%;
-    position: relative;
-  }
+    #game-frame &gt; div { font-size: 44px; font-family: monospace; font-weight: bold;}
+    #game-frame { inset: 0; }
 
-  .tic80-canvas {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    outline: none;
-  }
+    /* You can set custom dimensions here */
+    .game { width: 100%; max-width: 640px; aspect-ratio: 2 / 1; margin: 0 auto; }
 
-  .tic80-play {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: #1a1c2c;
-    color: #fff;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    image-rendering: pixelated;
-    cursor: pointer;
-  }
+    /* Touch controls: hidden until a game starts on a touch device, so
+       desktop rendering is untouched. Shared by the site&#39;s player and by
+       every exported game — one page, one copy. */
+    :root { --borderColor: #999; --activeColor: #777; }
+    div[hidden] { display: none; }
+    .touch-control { color: var(--borderColor); border: 1px solid var(--borderColor); display: flex; align-items: center; justify-content: center; font-family: sans-serif; font-weight: bold; pointer-events: auto; }
+    .touch-control.touch-button { border-radius: 50%; background: transparent; min-width: 60px; min-height: 60px;  }
+    .touch-control.active { background-color: var(--activeColor); }
+    .touch-control.active path { fill: var(--activeColor); }
+    .touch-button-grid {
+        position: absolute;
+        top: 50%;
+        right: 40px;
+        display: grid;
+        grid-template-areas:
+            &quot;. y .&quot;
+            &quot;x . b&quot;
+            &quot;. a .&quot;;
+        gap: 0;
+        width: 150px;
+        height: 150px;
+    }
+    .touch-button { font-size: 16pt; }
+    .touch-button[data-button=y] { grid-area: y; }
+    .touch-button[data-button=x] { grid-area: x; }
+    .touch-button[data-button=b] { grid-area: b; }
+    .touch-button[data-button=a] { grid-area: a; }
+    .dpad { position: absolute; width: 180px; height: 180px; top: 50%; left: 10px; }
+    .dpad-button { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+    .dpad-square { fill: transparent; cursor: pointer; }
+    .dpad-triangle { fill: none; stroke: var(--borderColor); stroke-width: 1; }
+    .dpad-arrow { fill: none; stroke: var(--borderColor); stroke-width: 1; stroke-linejoin: round; }
+    .menu-grid { position: absolute; top: 10px; left: 10px; display: flex; }
+    .menu-grid .menu-button { min-width: 32px; min-height: 32px; margin-right: 2px; }
 &lt;/style&gt;
 
-&lt;div class=&quot;tic80-wrapper&quot;&gt;
-  &lt;div class=&quot;tic80-container&quot;&gt;
-    &lt;canvas class=&quot;tic80-canvas&quot; id=&quot;canvas&quot; oncontextmenu=&quot;event.preventDefault()&quot; tabindex=&quot;1&quot;&gt;
-    &lt;/canvas&gt;
+&lt;div class=&quot;game&quot; style=&quot;position: relative; background: #1a1c2c;&quot;&gt;
 
-    &lt;div class=&quot;tic80-play&quot; id=&quot;tic80-play&quot;&gt;
-      &lt;img src=&quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAF9JREFUOE+d0jsOACAIA1B6/0NjHDB+UFtcnPpC0sLd3cwMAPqvPgQQQRU6ABW6Aiz0BX4QDdwgGdihMjCgvUZlB73y0gXzViQgGxkFvNb5BJhZpwATTFtQggtQCQbQAJ4FQA3PbK2EAAAAAElFTkSuQmCC&quot; alt=&quot;Play&quot; width=&quot;64&quot; height=&quot;64&quot;&gt;
+    &lt;div id=&quot;game-frame&quot; style=&quot;cursor: pointer; position: absolute; margin: 0 auto; opacity: 1; background: #1a1c2c; width: 100%; height: 100%;&quot;&gt;
+        &lt;div style=&quot;text-align: center; color: white; display: flex; justify-content: center; align-items: center; width: 100%; height: 100%;&quot;&gt;
+            &lt;p style=&quot;margin: 0;&quot;&gt;- CLICK TO PLAY -&lt;/p&gt;
+        &lt;/div&gt;
+
     &lt;/div&gt;
-  &lt;/div&gt;
+
+    &lt;canvas style=&quot;width: 100%; height: 100%; margin: 0 auto; display: block; image-rendering: pixelated;&quot; id=&quot;canvas&quot; oncontextmenu=&quot;event.preventDefault()&quot; onmousedown=&quot;window.focus()&quot; tabindex=&quot;0&quot;&gt;&lt;/canvas&gt;
+
+    &lt;div class=&quot;menu-grid&quot; hidden=&quot;&quot;&gt;
+        &lt;div class=&quot;touch-control menu-button&quot; data-button=&quot;esc&quot;&gt;☰&lt;/div&gt;
+        &lt;div class=&quot;touch-control menu-button&quot; data-button=&quot;fullscreen&quot;&gt;
+            &lt;svg version=&quot;1.1&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;32px&quot; height=&quot;32px&quot; viewBox=&quot;0 0 100 100&quot;&gt;
+            &lt;path d=&quot;M20 20L80 80M80 20L20 80M20 30L20 20 30 20M80 30L80 20 70 20M20 70L20 80 30 80M70 80L80 80 80 70&quot; fill=&quot;none&quot; stroke=&quot;#fff&quot; stroke-width=&quot;2&quot;&gt;&lt;/path&gt;&lt;/svg&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;dpad&quot; hidden=&quot;&quot;&gt;
+        &lt;svg class=&quot;dpad-button&quot; viewBox=&quot;-2 -2 184 184&quot;&gt;
+            &lt;g class=&quot;touch-control&quot; data-button=&quot;up&quot;&gt;
+                &lt;path class=&quot;dpad-square&quot; d=&quot;M 60 0 H 120 V 60 L 90 90 L 60 60 Z&quot;&gt;&lt;/path&gt;
+                &lt;path class=&quot;dpad-triangle&quot; d=&quot;M 60 60 V 0 H 120 V 60&quot;&gt;&lt;/path&gt;
+                &lt;path class=&quot;dpad-arrow&quot; d=&quot;M 78 27 L 90 12 L 102 27 Z&quot;&gt;&lt;/path&gt;
+            &lt;/g&gt;
+        &lt;/svg&gt;
+        &lt;svg class=&quot;dpad-button&quot; viewBox=&quot;-2 -2 184 184&quot;&gt;
+            &lt;g class=&quot;touch-control&quot; data-button=&quot;right&quot;&gt;
+                &lt;path class=&quot;dpad-square&quot; d=&quot;M 180 60 V 120 H 120 L 90 90 L 120 60 Z&quot;&gt;&lt;/path&gt;
+                &lt;path class=&quot;dpad-triangle&quot; d=&quot;M 120 60 H 180 V 120 H 120&quot;&gt;&lt;/path&gt;
+                &lt;path class=&quot;dpad-arrow&quot; d=&quot;M 153 78 L 168 90 L 153 102 Z&quot;&gt;&lt;/path&gt;
+            &lt;/g&gt;
+        &lt;/svg&gt;
+        &lt;svg class=&quot;dpad-button&quot; viewBox=&quot;-2 -2 184 184&quot;&gt;
+            &lt;g class=&quot;touch-control&quot; data-button=&quot;down&quot;&gt;
+                &lt;path class=&quot;dpad-square&quot; d=&quot;M 60 180 H 120 V 120 L 90 90 L 60 120 Z&quot;&gt;&lt;/path&gt;
+                &lt;path class=&quot;dpad-triangle&quot; d=&quot;M 120 120 V 180 H 60 V 120&quot;&gt;&lt;/path&gt;
+                &lt;path class=&quot;dpad-arrow&quot; d=&quot;M 78 153 L 90 168 L 102 153 Z&quot;&gt;&lt;/path&gt;
+            &lt;/g&gt;
+        &lt;/svg&gt;
+        &lt;svg class=&quot;dpad-button&quot; viewBox=&quot;-2 -2 184 184&quot;&gt;
+            &lt;g class=&quot;touch-control&quot; data-button=&quot;left&quot;&gt;
+                &lt;path class=&quot;dpad-square&quot; d=&quot;M 0 60 V 120 H 60 L 90 90 L 60 60 Z&quot;&gt;&lt;/path&gt;
+                &lt;path class=&quot;dpad-triangle&quot; d=&quot;M 60 120 H 0 V 60 H 60&quot;&gt;&lt;/path&gt;
+                &lt;path class=&quot;dpad-arrow&quot; d=&quot;M 27 78 L 12 90 L 27 102 Z&quot;&gt;&lt;/path&gt;
+            &lt;/g&gt;
+        &lt;/svg&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;touch-button-grid&quot; hidden=&quot;&quot;&gt;
+        &lt;button class=&quot;touch-control touch-button&quot; data-button=&quot;y&quot;&gt;Y&lt;/button&gt;
+        &lt;button class=&quot;touch-control touch-button&quot; data-button=&quot;x&quot;&gt;X&lt;/button&gt;
+        &lt;button class=&quot;touch-control touch-button&quot; data-button=&quot;b&quot;&gt;B&lt;/button&gt;
+        &lt;button class=&quot;touch-control touch-button&quot; data-button=&quot;a&quot;&gt;A&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div id=&quot;add-modal&quot; class=&quot;modal&quot;&gt;
+    &lt;div class=&quot;modal-content&quot;&gt;
+        &lt;span class=&quot;close&quot;&gt;&amp;times&lt;/span&gt;
+        &lt;p&gt;Select a file to add to the computer&lt;/p&gt;
+        &lt;p&gt;&lt;input type=&quot;file&quot; id=&quot;upload-input&quot;&gt;&lt;/p&gt;
+    &lt;/div&gt;
 &lt;/div&gt;
 
 &lt;script type=&quot;module&quot;&gt;
-  import startTic80 from &#39;/js/tic80.js&#39;
+    import startTic80 from &#39;/js/tic80.js&#39;
 
-  const initialize = () =&gt; {
-    const canvasSelector = &#39;#canvas&#39;
-    const canvasElement = document.querySelector(canvasSelector)
-    const playElement = document.getElementById(&#39;tic80-play&#39;)
+    const canvasElement = document.getElementById(&#39;canvas&#39;)
+    const gameFrame = document.getElementById(&#39;game-frame&#39;)
+    const touchControlsEnabled = true;
 
-    const options = {
-      canvas: canvasElement,
-      arguments: [&#39;/blog/posts/2025-xmas-card/xmas2025.tic&#39;],
-      saveAs (blob, filename) {
-        const url = URL.createObjectURL(blob)
+    // Safari/WebKit-only: remap Arrow keys with location 3 (numpad) to location 0.
+    (function(){
+        const ua = navigator.userAgent || &#39;&#39;;
+        const isWebKit = /AppleWebKit/i.test(ua);
+        if (!isWebKit) return;
 
-        const link = document.createElement(&#39;a&#39;)
-        link.href = url
-        link.download = filename
+        const synthesizeArrowWithLocation0 = (orig) =&gt; {
+            try {
+                const ev = new KeyboardEvent(orig.type, {
+                    key: orig.key,
+                    code: orig.code,
+                    location: 0,
+                    repeat: orig.repeat,
+                    ctrlKey: orig.ctrlKey,
+                    shiftKey: orig.shiftKey,
+                    altKey: orig.altKey,
+                    metaKey: orig.metaKey,
+                    bubbles: true,
+                    cancelable: true,
+                });
+                Object.defineProperty(ev, &#39;which&#39;, { get: () =&gt; orig.which });
+                Object.defineProperty(ev, &#39;keyCode&#39;, { get: () =&gt; orig.keyCode });
+                return ev;
+            } catch { return null; }
+        };
 
-        link.click()
-      },
-
-      showAddPopup (callback) {
-        callback(null, null)
-        var input = document.createElement(&#39;input&#39;)
-        input.type = &#39;file&#39;
-        input.click()
-        input.addEventListener(&#39;change&#39;, (event) =&gt; {
-          const file = event.target.files[0]
-          if (file) {
-            var reader = new FileReader
-            reader.onload = function(event) {
-              var rom = new Uint8Array(event.target.result)
-              callback(file.name, rom)
+        const remapArrowLocationCapture = (e) =&gt; {
+            const isArrow = (e.key &amp;&amp; e.key.startsWith(&#39;Arrow&#39;)) || (e.code &amp;&amp; e.code.startsWith(&#39;Arrow&#39;));
+            if (!isArrow) return;
+            if (e.location === 3) {
+                const syn = synthesizeArrowWithLocation0(e);
+                if (syn) {
+                    e.stopImmediatePropagation();
+                    e.preventDefault();
+                    (e.target || document.getElementById(&#39;canvas&#39;)).dispatchEvent(syn);
+                }
             }
-            reader.readAsArrayBuffer(file)
-          }
-        })
-      },
+        };
 
-      preRun: [
-        function (module) {
-          module.ENV.SDL_EMSCRIPTEN_KEYBOARD_ELEMENT = canvasSelector
+        [&#39;keydown&#39;,&#39;keyup&#39;].forEach(t =&gt; document.addEventListener(t, remapArrowLocationCapture, true));
+    })();
+
+    // Prevent page scrolling while the game canvas is focused
+    (function(){
+        const canvasEl = document.getElementById(&#39;canvas&#39;);
+        const preventArrowDefault = (e) =&gt; {
+            const key = e.key || e.code;
+            const kc = e.keyCode || e.which;
+            const isArrow = (key &amp;&amp; [&#39;ArrowUp&#39;,&#39;ArrowDown&#39;,&#39;ArrowLeft&#39;,&#39;ArrowRight&#39;].includes(key)) || (kc &gt;= 37 &amp;&amp; kc &lt;= 40);
+            if (isArrow &amp;&amp; document.activeElement === canvasEl) e.preventDefault();
+        };
+        document.addEventListener(&#39;keydown&#39;, preventArrowDefault, { passive: false });
+        canvasEl.addEventListener(&#39;keydown&#39;, preventArrowDefault, { passive: false });
+    })();
+
+    gameFrame.addEventListener(&#39;click&#39;, function() {
+        this.remove()
+        canvasElement.focus()
+
+        if (navigator.maxTouchPoints &gt; 0 &amp;&amp; touchControlsEnabled) {
+            try { document.body.requestFullscreen() } catch(e) {}
+            const elements = document.querySelectorAll(&#39;.dpad, .touch-button-grid, .menu-grid&#39;);
+            elements.forEach(element =&gt; element.removeAttribute(&quot;hidden&quot;));
+
+            const keyMap = {
+                up: { key: &#39;ArrowUp&#39;, code: &#39;ArrowUp&#39;, keyCode: 38 },
+                down: { key: &#39;ArrowDown&#39;, code: &#39;ArrowDown&#39;, keyCode: 40 },
+                left: { key: &#39;ArrowLeft&#39;, code: &#39;ArrowLeft&#39;, keyCode: 37 },
+                right: { key: &#39;ArrowRight&#39;, code: &#39;ArrowRight&#39;, keyCode: 39 },
+                a: { key: &#39;z&#39;, code: &#39;KeyZ&#39;, keyCode: 90 },
+                b: { key: &#39;x&#39;, code: &#39;KeyX&#39;, keyCode: 88 },
+                x: { key: &#39;a&#39;, code: &#39;KeyA&#39;, keyCode: 65 },
+                y: { key: &#39;s&#39;, code: &#39;KeyS&#39;, keyCode: 83 },
+                esc: { key: &#39;Escape&#39;, code: &#39;Escape&#39;, keyCode: 27 }
+            };
+
+            const sendInputToGame = (direction, isPressed) =&gt; {
+                if (isPressed &amp;&amp; direction == &quot;fullscreen&quot;) {
+                    if (!document.fullscreenElement) document.body.requestFullscreen();
+                    else if (document.exitFullscreen) document.exitFullscreen();
+                    return;
+                }
+                const config = keyMap[direction];
+                if (!config) return;
+                const event = new KeyboardEvent(isPressed ? &#39;keydown&#39; : &#39;keyup&#39;, { ...config, bubbles: true, cancelable: true });
+                document.getElementById(&#39;canvas&#39;).dispatchEvent(event);
+            };
+
+            let currentActiveButton = null;
+            const handleTouchMove = (e) =&gt; {
+                e.preventDefault();
+                const touch = e.touches[0];
+                const el = document.elementFromPoint(touch.clientX, touch.clientY);
+                const targetButton = el ? el.closest(&#39;.touch-control&#39;) : null;
+                if (targetButton !== currentActiveButton) {
+                    if (currentActiveButton) sendInputToGame(currentActiveButton.getAttribute(&#39;data-button&#39;), false);
+                    if (targetButton) {
+                        sendInputToGame(targetButton.getAttribute(&#39;data-button&#39;), true);
+                        if (navigator.vibrate) navigator.vibrate(20);
+                    }
+                    currentActiveButton = targetButton;
+                }
+            };
+            const handleTouchEnd = (e) =&gt; {
+                if (currentActiveButton) {
+                    sendInputToGame(currentActiveButton.getAttribute(&#39;data-button&#39;), false);
+                    currentActiveButton = null;
+                }
+            };
+            const gameContainer = document.querySelector(&#39;.game&#39;);
+            gameContainer.addEventListener(&#39;touchstart&#39;, handleTouchMove, { passive: false });
+            gameContainer.addEventListener(&#39;touchmove&#39;, handleTouchMove, { passive: false });
+            gameContainer.addEventListener(&#39;touchend&#39;, handleTouchEnd, { passive: false });
         }
-      ]
-    }
 
-    canvasElement.addEventListener(&#39;click&#39;, () =&gt; {
-      canvasElement.focus()
-    })
-
-    playElement.addEventListener(&#39;click&#39;, () =&gt; {
-      playElement.style.display = &#39;none&#39;
-      canvasElement.focus()
-      startTic80(options)
-    })
-  }
-
-  window.addEventListener(&#39;DOMContentLoaded&#39;, initialize)
+        startTic80({
+            canvas: canvasElement,
+            arguments: [&#39;/blog/posts/2025-xmas-card/xmas2025.tic&#39;],
+            touchControlsEnabled,
+        })
+    });
 &lt;/script&gt;
 </content>
   </entry>

@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Merry Christmas</title>
+		<meta name="description" content="A tasty Christmas card.">
+		<link rel="alternate" href="/blog/feed.xml" type="application/atom+xml" title="BlogFax">
+		
+		<style>/**
+ * okaidia theme for JavaScript, CSS and HTML
+ * Loosely based on Monokai textmate theme by http://www.monokai.nl/
+ * @author ocodia
+ */
+
+code[class*="language-"],
+pre[class*="language-"] {
+	color: #f8f8f2;
+	background: none;
+	text-shadow: 0 1px rgba(0, 0, 0, 0.3);
+	font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+	font-size: 1em;
+	text-align: left;
+	white-space: pre;
+	word-spacing: normal;
+	word-break: normal;
+	word-wrap: normal;
+	line-height: 1.5;
+
+	-moz-tab-size: 4;
+	-o-tab-size: 4;
+	tab-size: 4;
+
+	-webkit-hyphens: none;
+	-moz-hyphens: none;
+	-ms-hyphens: none;
+	hyphens: none;
+}
+
+/* Code blocks */
+pre[class*="language-"] {
+	padding: 1em;
+	margin: .5em 0;
+	overflow: auto;
+	border-radius: 0.3em;
+}
+
+:not(pre) > code[class*="language-"],
+pre[class*="language-"] {
+	background: #272822;
+}
+
+/* Inline code */
+:not(pre) > code[class*="language-"] {
+	padding: .1em;
+	border-radius: .3em;
+	white-space: normal;
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+	color: #8292a2;
+}
+
+.token.punctuation {
+	color: #f8f8f2;
+}
+
+.token.namespace {
+	opacity: .7;
+}
+
+.token.property,
+.token.tag,
+.token.constant,
+.token.symbol,
+.token.deleted {
+	color: #f92672;
+}
+
+.token.boolean,
+.token.number {
+	color: #ae81ff;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+	color: #a6e22e;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string,
+.token.variable {
+	color: #f8f8f2;
+}
+
+.token.atrule,
+.token.attr-value,
+.token.function,
+.token.class-name {
+	color: #e6db74;
+}
+
+.token.keyword {
+	color: #66d9ef;
+}
+
+.token.regex,
+.token.important {
+	color: #fd971f;
+}
+
+.token.important,
+.token.bold {
+	font-weight: bold;
+}
+.token.italic {
+	font-style: italic;
+}
+
+.token.entity {
+	cursor: help;
+}
+/*
+ * New diff- syntax
+ */
+
+pre[class*="language-diff-"] {
+	--eleventy-code-padding: 1.25em;
+	padding-left: var(--eleventy-code-padding);
+	padding-right: var(--eleventy-code-padding);
+}
+.token.deleted {
+	background-color: hsl(0, 51%, 37%);
+	color: inherit;
+}
+.token.inserted {
+	background-color: hsl(126, 31%, 39%);
+	color: inherit;
+}
+
+/* Make the + and - characters unselectable for copy/paste */
+.token.prefix.unchanged,
+.token.prefix.inserted,
+.token.prefix.deleted {
+	-webkit-user-select: none;
+	user-select: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding-top: 2px;
+	padding-bottom: 2px;
+}
+.token.prefix.inserted,
+.token.prefix.deleted {
+	width: var(--eleventy-code-padding);
+	background-color: rgba(0,0,0,.2);
+}
+
+/* Optional: full-width background color */
+.token.inserted:not(.prefix),
+.token.deleted:not(.prefix) {
+	display: block;
+	margin-left: calc(-1 * var(--eleventy-code-padding));
+	margin-right: calc(-1 * var(--eleventy-code-padding));
+	text-decoration: none; /* override del, ins, mark defaults */
+	color: inherit; /* override del, ins, mark defaults */
+}
+/* This is an arbitrary CSS string added to the bundle */
+/* Defaults */
+:root {
+	--font-family: -apple-system, system-ui, sans-serif;
+	--font-family-monospace: Consolas, Menlo, Monaco, Andale Mono WT, Andale Mono, Lucida Console, Lucida Sans Typewriter, DejaVu Sans Mono, Bitstream Vera Sans Mono, Liberation Mono, Nimbus Mono L, Courier New, Courier, monospace;
+}
+
+/* Theme colors */
+:root {
+	--color-gray-20: #e0e0e0;
+	--color-gray-50: #C0C0C0;
+	--color-gray-90: #dad8d8;
+
+	--background-color: #000;
+
+	--text-color: var(--color-gray-90);
+	--text-color-link: #0ff;
+	--text-color-link-active: #0ff;
+	--text-color-link-visited: #0aa;
+
+	--syntax-tab-size: 2;
+}
+
+/* Media query for small screens */
+@media (max-width: 600px) {
+	.header-blocks:last-child {
+		display: none;
+	}
+	.main-title {
+		margin-right: 0;
+	}
+	.content {
+		max-width: 90%;
+	}
+	.header-top {
+		flex-direction: column;
+		align-items: stretch;
+	}
+	.header-title {
+		display: flex;
+		justify-content: space-between;
+	}
+	.service-name {
+		flex-grow: 1;
+		text-align: right;
+	}
+	.header-date {
+		margin-top: 5px;
+		display: flex;
+		justify-content: space-between;
+	}
+}
+
+
+/* Global stylesheet */
+* {
+	box-sizing: border-box;
+}
+
+@view-transition {
+	navigation: auto;
+}
+
+html,
+body {
+	padding: 0;
+	margin: 0 auto;
+	font-family: var(--font-family);
+	color: var(--text-color);
+	background-color: var(--background-color);
+}
+html {
+	overflow-y: scroll;
+}
+body {
+	max-width: 40em;
+}
+
+/* https://www.a11yproject.com/posts/how-to-hide-content/ */
+.visually-hidden {
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	height: 1px;
+	overflow: hidden;
+	position: absolute;
+	white-space: nowrap;
+	width: 1px;
+}
+
+p:last-child {
+	margin-bottom: 0;
+}
+p {
+	line-height: 1.5;
+}
+
+li {
+	line-height: 1.5;
+}
+
+a[href] {
+	color: var(--text-color-link);
+}
+a[href]:visited {
+	color: var(--text-color-link-visited);
+}
+a[href]:hover,
+a[href]:active {
+	color: var(--text-color-link-active);
+}
+
+.footer a {
+	text-decoration: none;
+	margin: 0 10px;
+	font-weight: bold;
+}
+.footer a:hover { text-decoration: underline; }
+.footer a.red { color: #f00; }
+.footer a.green { color: #0f0; }
+.footer a.yellow { color: #ff0; }
+.footer a:visited.red { color: #a00; }
+.footer a:visited.green { color: #0a0; }
+.footer a:visited.yellow { color: #aa0; }
+.footer a.blue { color: cornflowerblue; }
+
+main,
+footer {
+	padding: 1rem;
+}
+footer {
+	border-top: 2px solid cornflowerblue;
+	display: flex;
+	justify-content: center;
+}
+main :first-child {
+	margin-top: 0;
+}
+
+header {
+	border-bottom: 2px solid cornflowerblue;
+}
+header:after {
+	content: "";
+	display: table;
+	clear: both;
+}
+
+.links-nextprev {
+	display: flex;
+	justify-content: space-between;
+	gap: .5em 1em;
+	list-style: "";
+	border-top: 1px dashed var(--color-gray-20);
+	padding: 1em 0;
+}
+.links-nextprev > * {
+	flex-grow: 1;
+}
+.links-nextprev-next {
+	text-align: right;
+}
+
+table {
+	margin: 1em 0;
+}
+table td,
+table th {
+	padding-right: 1em;
+}
+
+pre,
+code {
+	font-family: var(--font-family-monospace);
+}
+pre:not([class*="language-"]) {
+	margin: .5em 0;
+	line-height: 1.375; /* 22px /16 */
+	-moz-tab-size: var(--syntax-tab-size);
+	-o-tab-size: var(--syntax-tab-size);
+	tab-size: var(--syntax-tab-size);
+	-webkit-hyphens: none;
+	-ms-hyphens: none;
+	hyphens: none;
+	direction: ltr;
+	text-align: left;
+	white-space: pre;
+	word-spacing: normal;
+	word-break: normal;
+	overflow-x: auto;
+}
+code {
+	word-break: break-all;
+}
+
+/* Header */
+header {
+	background-color: #000;
+	padding: 10px;
+}
+.header-top {
+	display: flex;
+	justify-content: space-between;
+	margin-bottom: 5px;
+}
+.header-title {
+	font-size: 24px;
+	font-weight: bold;
+}
+.header-main {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+.header-blocks {
+	display: flex;
+}
+.block {
+	width: 30px;
+	height: 30px;
+	position: relative;
+	margin: 0 2px;
+}
+.block::before {
+	content: '';
+	position: absolute;
+	top: 5px;
+	left: 5px;
+	right: 5px;
+	bottom: 5px;
+	background-color: #000;
+}
+.block::after {
+	content: '';
+	position: absolute;
+	top: 10px;
+	left: 10px;
+	right: 10px;
+	bottom: 10px;
+	background-color: inherit;
+}
+.block-red { background-color: #f00; }
+.block-green { background-color: #0f0; }
+.block-blue { background-color: #00f; }
+.main-title {
+	background-color: #0f0;
+	color: #f00;
+	padding: 5px 10px;
+	font-size: 24px;
+	font-weight: bold;
+	text-align: center;
+	flex-grow: 1;
+	margin: 0 10px;
+	max-width: 75%;
+}
+
+/* Nav */
+.nav {
+	display: flex;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+.nav-item {
+	display: inline-block;
+	margin-right: 1em;
+}
+.nav-item a[href]:not(:hover) {
+	text-decoration: none;
+}
+.nav a[href][aria-current="page"] {
+	text-decoration: underline;
+}
+
+/* Posts list */
+.postlist {
+	list-style: none;
+	padding: 0;
+	padding-left: 1.5rem;
+}
+.postlist-item {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	counter-increment: start-from -1;
+	margin-bottom: 1em;
+}
+.postlist-item:before {
+	display: inline-block;
+	pointer-events: none;
+	content: "" counter(start-from, decimal-leading-zero) ". ";
+	line-height: 100%;
+	text-align: right;
+	margin-left: -1.5rem;
+}
+.postlist-date,
+.postlist-item:before {
+	font-size: 0.8125em; /* 13px /16 */
+	color: var(--color-gray-90);
+}
+.postlist-date {
+	word-spacing: -0.5px;
+}
+.postlist-link {
+	font-size: 1.1875em; /* 19px /16 */
+	font-weight: 700;
+	flex-basis: calc(100% - 1.5rem);
+	padding-left: .25em;
+	padding-right: .5em;
+	text-underline-position: from-font;
+	text-underline-offset: 0;
+	text-decoration-thickness: 1px;
+}
+.postlist-item-active .postlist-link {
+	font-weight: bold;
+}
+
+/* Tags */
+.post-tag {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	text-transform: capitalize;
+	font-style: italic;
+}
+.postlist-item > .post-tag {
+	align-self: center;
+}
+
+/* Tags list */
+.post-metadata {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: .5em;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+.post-metadata time {
+	margin-right: 1em;
+}
+
+/* Styles for when JavaScript is not available */
+@media (min-width: 601px) {
+	.no-js .header-top {
+		flex-direction: row;
+	}
+}
+.header-date {
+	font-size: 18px;
+	display: none; /* Hide by default, show with JS */
+}
+.header-date .time {
+	color: #ff0;
+}
+.no-js .header-date {
+	display: none !important;
+}</style>
+	</head>
+	<body>
+		<a href="#skip" class="visually-hidden">Skip to main content</a>
+
+		<header>
+			<div class="header-top">
+				<div class="header-title">
+					<span>P531</span>
+					<span class="service-name">BLOGFAX</span>
+				</div>
+				
+<div class="header-date" id="current-date"></div>
+
+			</div>
+			<div class="header-main">
+				<div class="header-blocks">
+					<div class="block block-red"></div>
+					<div class="block block-green"></div>
+					<div class="block block-blue"></div>
+				</div>
+				<div class="main-title">POST</div>
+				<div class="header-blocks">
+					<div class="block block-red"></div>
+					<div class="block block-green"></div>
+					<div class="block block-blue"></div>
+				</div>
+			</div>
+		</header>
+
+		<main id="skip">
+			<heading-anchors>
+				
+<h1 id="merry-christmas">Merry Christmas</h1>
+
+<ul class="post-metadata">
+	<li><time datetime="2026-12-25">25 December 2026</time></li>
+	<li><a href="/blog/tags/tic-80/" class="post-tag">tic-80</a>, </li>
+	<li><a href="/blog/tags/christmas/" class="post-tag">christmas</a></li>
+</ul>
+
+<style>
+    .modal{display:none;position:fixed;z-index:1;padding-top:100px;left:0;top:0;width:100%;height:100%;overflow:auto;background-color:#000;background-color:rgba(0,0,0,.4)}
+    .modal-content{color: #333c57;position:relative;background-color:#fefefe;margin:auto;padding:2px 16px;border:1px solid #888;width:500px;box-shadow:0 4px 8px 0 rgba(0,0,0,.2),0 6px 20px 0 rgba(0,0,0,.19);-webkit-animation-name:animatetop;-webkit-animation-duration:.4s;animation-name:animatetop;animation-duration:.4s}@keyframes animatetop{from{top:-300px;opacity:0}to{top:0;opacity:1}}
+    .close{color:#000;float:right;font-size:28px;font-weight:700}
+    .close:focus,
+    .close:hover{color:#000;text-decoration:none;cursor:pointer}
+
+    #game-frame > div { font-size: 44px; font-family: monospace; font-weight: bold;}
+    #game-frame { inset: 0; }
+
+    /* You can set custom dimensions here */
+    .game { width: 100%; max-width: 640px; aspect-ratio: 2 / 1; margin: 0 auto; }
+
+    /* Touch controls: hidden until a game starts on a touch device, so
+       desktop rendering is untouched. Shared by the site's player and by
+       every exported game — one page, one copy. */
+    :root { --borderColor: #999; --activeColor: #777; }
+    div[hidden] { display: none; }
+    .touch-control { color: var(--borderColor); border: 1px solid var(--borderColor); display: flex; align-items: center; justify-content: center; font-family: sans-serif; font-weight: bold; pointer-events: auto; }
+    .touch-control.touch-button { border-radius: 50%; background: transparent; min-width: 60px; min-height: 60px;  }
+    .touch-control.active { background-color: var(--activeColor); }
+    .touch-control.active path { fill: var(--activeColor); }
+    .touch-button-grid {
+        position: absolute;
+        top: 50%;
+        right: 40px;
+        display: grid;
+        grid-template-areas:
+            ". y ."
+            "x . b"
+            ". a .";
+        gap: 0;
+        width: 150px;
+        height: 150px;
+    }
+    .touch-button { font-size: 16pt; }
+    .touch-button[data-button=y] { grid-area: y; }
+    .touch-button[data-button=x] { grid-area: x; }
+    .touch-button[data-button=b] { grid-area: b; }
+    .touch-button[data-button=a] { grid-area: a; }
+    .dpad { position: absolute; width: 180px; height: 180px; top: 50%; left: 10px; }
+    .dpad-button { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+    .dpad-square { fill: transparent; cursor: pointer; }
+    .dpad-triangle { fill: none; stroke: var(--borderColor); stroke-width: 1; }
+    .dpad-arrow { fill: none; stroke: var(--borderColor); stroke-width: 1; stroke-linejoin: round; }
+    .menu-grid { position: absolute; top: 10px; left: 10px; display: flex; }
+    .menu-grid .menu-button { min-width: 32px; min-height: 32px; margin-right: 2px; }
+</style>
+
+<div class="game" style="position: relative; background: #1a1c2c;">
+
+    <div id="game-frame" style="cursor: pointer; position: absolute; margin: 0 auto; opacity: 1; background: #1a1c2c; width: 100%; height: 100%;">
+        <div style="text-align: center; color: white; display: flex; justify-content: center; align-items: center; width: 100%; height: 100%;">
+            <p style="margin: 0;">- CLICK TO PLAY -</p>
+        </div>
+
+    </div>
+
+    <canvas style="width: 100%; height: 100%; margin: 0 auto; display: block; image-rendering: pixelated;" id="canvas" oncontextmenu="event.preventDefault()" onmousedown="window.focus()" tabindex="0"></canvas>
+
+    <div class="menu-grid" hidden="">
+        <div class="touch-control menu-button" data-button="esc">☰</div>
+        <div class="touch-control menu-button" data-button="fullscreen">
+            <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="32px" height="32px" viewBox="0 0 100 100">
+            <path d="M20 20L80 80M80 20L20 80M20 30L20 20 30 20M80 30L80 20 70 20M20 70L20 80 30 80M70 80L80 80 80 70" fill="none" stroke="#fff" stroke-width="2"></path></svg>
+        </div>
+    </div>
+
+    <div class="dpad" hidden="">
+        <svg class="dpad-button" viewBox="-2 -2 184 184">
+            <g class="touch-control" data-button="up">
+                <path class="dpad-square" d="M 60 0 H 120 V 60 L 90 90 L 60 60 Z"></path>
+                <path class="dpad-triangle" d="M 60 60 V 0 H 120 V 60"></path>
+                <path class="dpad-arrow" d="M 78 27 L 90 12 L 102 27 Z"></path>
+            </g>
+        </svg>
+        <svg class="dpad-button" viewBox="-2 -2 184 184">
+            <g class="touch-control" data-button="right">
+                <path class="dpad-square" d="M 180 60 V 120 H 120 L 90 90 L 120 60 Z"></path>
+                <path class="dpad-triangle" d="M 120 60 H 180 V 120 H 120"></path>
+                <path class="dpad-arrow" d="M 153 78 L 168 90 L 153 102 Z"></path>
+            </g>
+        </svg>
+        <svg class="dpad-button" viewBox="-2 -2 184 184">
+            <g class="touch-control" data-button="down">
+                <path class="dpad-square" d="M 60 180 H 120 V 120 L 90 90 L 60 120 Z"></path>
+                <path class="dpad-triangle" d="M 120 120 V 180 H 60 V 120"></path>
+                <path class="dpad-arrow" d="M 78 153 L 90 168 L 102 153 Z"></path>
+            </g>
+        </svg>
+        <svg class="dpad-button" viewBox="-2 -2 184 184">
+            <g class="touch-control" data-button="left">
+                <path class="dpad-square" d="M 0 60 V 120 H 60 L 90 90 L 60 60 Z"></path>
+                <path class="dpad-triangle" d="M 60 120 H 0 V 60 H 60"></path>
+                <path class="dpad-arrow" d="M 27 78 L 12 90 L 27 102 Z"></path>
+            </g>
+        </svg>
+    </div>
+
+    <div class="touch-button-grid" hidden="">
+        <button class="touch-control touch-button" data-button="y">Y</button>
+        <button class="touch-control touch-button" data-button="x">X</button>
+        <button class="touch-control touch-button" data-button="b">B</button>
+        <button class="touch-control touch-button" data-button="a">A</button>
+    </div>
+</div>
+
+<div id="add-modal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times</span>
+        <p>Select a file to add to the computer</p>
+        <p><input type="file" id="upload-input"></p>
+    </div>
+</div>
+
+<script type="module">
+    import startTic80 from '/js/tic80.js'
+
+    const canvasElement = document.getElementById('canvas')
+    const gameFrame = document.getElementById('game-frame')
+    const touchControlsEnabled = true;
+
+    // Safari/WebKit-only: remap Arrow keys with location 3 (numpad) to location 0.
+    (function(){
+        const ua = navigator.userAgent || '';
+        const isWebKit = /AppleWebKit/i.test(ua);
+        if (!isWebKit) return;
+
+        const synthesizeArrowWithLocation0 = (orig) => {
+            try {
+                const ev = new KeyboardEvent(orig.type, {
+                    key: orig.key,
+                    code: orig.code,
+                    location: 0,
+                    repeat: orig.repeat,
+                    ctrlKey: orig.ctrlKey,
+                    shiftKey: orig.shiftKey,
+                    altKey: orig.altKey,
+                    metaKey: orig.metaKey,
+                    bubbles: true,
+                    cancelable: true,
+                });
+                Object.defineProperty(ev, 'which', { get: () => orig.which });
+                Object.defineProperty(ev, 'keyCode', { get: () => orig.keyCode });
+                return ev;
+            } catch { return null; }
+        };
+
+        const remapArrowLocationCapture = (e) => {
+            const isArrow = (e.key && e.key.startsWith('Arrow')) || (e.code && e.code.startsWith('Arrow'));
+            if (!isArrow) return;
+            if (e.location === 3) {
+                const syn = synthesizeArrowWithLocation0(e);
+                if (syn) {
+                    e.stopImmediatePropagation();
+                    e.preventDefault();
+                    (e.target || document.getElementById('canvas')).dispatchEvent(syn);
+                }
+            }
+        };
+
+        ['keydown','keyup'].forEach(t => document.addEventListener(t, remapArrowLocationCapture, true));
+    })();
+
+    // Prevent page scrolling while the game canvas is focused
+    (function(){
+        const canvasEl = document.getElementById('canvas');
+        const preventArrowDefault = (e) => {
+            const key = e.key || e.code;
+            const kc = e.keyCode || e.which;
+            const isArrow = (key && ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(key)) || (kc >= 37 && kc <= 40);
+            if (isArrow && document.activeElement === canvasEl) e.preventDefault();
+        };
+        document.addEventListener('keydown', preventArrowDefault, { passive: false });
+        canvasEl.addEventListener('keydown', preventArrowDefault, { passive: false });
+    })();
+
+    gameFrame.addEventListener('click', function() {
+        this.remove()
+        canvasElement.focus()
+
+        if (navigator.maxTouchPoints > 0 && touchControlsEnabled) {
+            try { document.body.requestFullscreen() } catch(e) {}
+            const elements = document.querySelectorAll('.dpad, .touch-button-grid, .menu-grid');
+            elements.forEach(element => element.removeAttribute("hidden"));
+
+            const keyMap = {
+                up: { key: 'ArrowUp', code: 'ArrowUp', keyCode: 38 },
+                down: { key: 'ArrowDown', code: 'ArrowDown', keyCode: 40 },
+                left: { key: 'ArrowLeft', code: 'ArrowLeft', keyCode: 37 },
+                right: { key: 'ArrowRight', code: 'ArrowRight', keyCode: 39 },
+                a: { key: 'z', code: 'KeyZ', keyCode: 90 },
+                b: { key: 'x', code: 'KeyX', keyCode: 88 },
+                x: { key: 'a', code: 'KeyA', keyCode: 65 },
+                y: { key: 's', code: 'KeyS', keyCode: 83 },
+                esc: { key: 'Escape', code: 'Escape', keyCode: 27 }
+            };
+
+            const sendInputToGame = (direction, isPressed) => {
+                if (isPressed && direction == "fullscreen") {
+                    if (!document.fullscreenElement) document.body.requestFullscreen();
+                    else if (document.exitFullscreen) document.exitFullscreen();
+                    return;
+                }
+                const config = keyMap[direction];
+                if (!config) return;
+                const event = new KeyboardEvent(isPressed ? 'keydown' : 'keyup', { ...config, bubbles: true, cancelable: true });
+                document.getElementById('canvas').dispatchEvent(event);
+            };
+
+            let currentActiveButton = null;
+            const handleTouchMove = (e) => {
+                e.preventDefault();
+                const touch = e.touches[0];
+                const el = document.elementFromPoint(touch.clientX, touch.clientY);
+                const targetButton = el ? el.closest('.touch-control') : null;
+                if (targetButton !== currentActiveButton) {
+                    if (currentActiveButton) sendInputToGame(currentActiveButton.getAttribute('data-button'), false);
+                    if (targetButton) {
+                        sendInputToGame(targetButton.getAttribute('data-button'), true);
+                        if (navigator.vibrate) navigator.vibrate(20);
+                    }
+                    currentActiveButton = targetButton;
+                }
+            };
+            const handleTouchEnd = (e) => {
+                if (currentActiveButton) {
+                    sendInputToGame(currentActiveButton.getAttribute('data-button'), false);
+                    currentActiveButton = null;
+                }
+            };
+            const gameContainer = document.querySelector('.game');
+            gameContainer.addEventListener('touchstart', handleTouchMove, { passive: false });
+            gameContainer.addEventListener('touchmove', handleTouchMove, { passive: false });
+            gameContainer.addEventListener('touchend', handleTouchEnd, { passive: false });
+        }
+
+        startTic80({
+            canvas: canvasElement,
+            arguments: ['/blog/posts/2026-xmas-card/xmas2026.tic'],
+            touchControlsEnabled,
+        })
+    });
+</script>
+
+<ul class="links-nextprev"><li class="links-nextprev-prev">← Previous<br> <a href="/blog/posts/2025-xmas-card/">Merry Christmas</a></li>
+</ul>
+
+			</heading-anchors>
+		</main>
+
+		<footer class="footer">
+			<a class="red" href="/about">About</a>
+			<a class="green" href="/blog/archive/">Archive</a>
+			<a class="yellow" href="https://github.com/cskwrd">GitHub</a>
+			<a class="blue" href="/blog/feed.xml">Hungry?</a>
+		</footer>
+
+		<!-- This page `/blog/posts/2026-xmas-card/` was built on 2026-12-26T03:28:24.061Z -->
+		<script type="module" src="/dist/nvsEkV9h32.js"></script>
+	</body>
+</html>
