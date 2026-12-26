@@ -136,7 +136,7 @@
 
     const canvasElement = document.getElementById(&#39;canvas&#39;)
     const gameFrame = document.getElementById(&#39;game-frame&#39;)
-    const touchControlsEnabled = true;
+    const touchControlsEnabled = false;
 
     // Safari/WebKit-only: remap Arrow keys with location 3 (numpad) to location 0.
     (function(){
@@ -387,7 +387,7 @@
 
     const canvasElement = document.getElementById(&#39;canvas&#39;)
     const gameFrame = document.getElementById(&#39;game-frame&#39;)
-    const touchControlsEnabled = true;
+    const touchControlsEnabled = false;
 
     // Safari/WebKit-only: remap Arrow keys with location 3 (numpad) to location 0.
     (function(){
